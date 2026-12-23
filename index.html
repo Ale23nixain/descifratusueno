@@ -76,7 +76,10 @@ placeholder="Ej.: paz, nostalgia, alivio, libertad..."
     <label class="check">
         <input type="checkbox" id="privacyAccepted" name="privacyAccepted" required> 
         <span>He leído y acepto la política de privacidad y autorizo el uso de este relato únicamente para preparar y entregar mi interpretación.</span></label></div>
-<div class="full center"><div class="price">Interpretación individual <strong>US$2,99</strong></div><button class="button" type="submit">CONTINUAR</button><div id="demoMessage" role="status"></div><p class="note">Este formulario es una vista previa. Los pagos y el envío automático se habilitarán antes del lanzamiento.</p></div>
+<div class="full center">
+    <div class="price">Interpretación individual <strong>US$0,10</strong></div>
+    <button class="button" type="submit">CONTINUAR</button>
+    <div id="demoMessage" role="status"></div><p class="note">Después de confirmar tu pago, recibirás un correo de recepción. Tu interpretación llegará dentro de las próximas 24 horas.</p></div>
 </form></div><p class="disclaimer">Las interpretaciones son lecturas simbólicas y reflexivas para el autoconocimiento. No son diagnósticos psicológicos, consejos médicos ni predicciones del futuro. Comparte solo la información con la que te sientas cómoda/o.</p></div></section>
 </main>
 <footer>☾ &nbsp; DESCIFRA TU SUEÑO &nbsp; ✧<br><br>Un espacio para explorar, recordar y reflexionar.<br><br>© 2026 Descifra tu Sueño</footer>
@@ -94,13 +97,98 @@ emotionSelect.addEventListener('change', function() {
         otherEmotionInput.value = '';
     }
 });
+    const WORKER_URL = "https://descifra-tu-sueno.nixain.workers.dev";
 
-document.getElementById('dreamForm').addEventListener('submit',function(e){
- e.preventDefault();
- const box=document.getElementById('demoMessage');
- box.style.display='block';
- box.textContent='¡Gracias por compartir tu sueño! Esta es una vista previa: todavía no se ha enviado ni cobrado nada. Conectaremos el pago seguro y la entrega por correo antes de publicar el servicio.';
+const form = document.getElementById("dreamForm");
+const messageBox = document.getElementById("demoMessage");
+
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = "PROCESANDO...";
+
+  messageBox.style.display = "block";
+  messageBox.textContent = "Estamos preparando tu solicitud...";
+
+  try {
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    data.privacyAccepted = document.getElementById("privacyAccepted").checked;
+
+    const response = await fetch(`${WORKER_URL}/create-order`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "No se pudo crear la orden.");
+    }
+
+    if (!result.approvalUrl) {
+      throw new Error("No se recibió el enlace de pago.");
+    }
+
+    messageBox.textContent = "Redirigiendo a PayPal...";
+    window.location.href = result.approvalUrl;
+
+  } catch (error) {
+    messageBox.textContent = error.message;
+    button.disabled = false;
+    button.textContent = "CONTINUAR";
+  }
 });
+
+async function checkPayment() {
+  const params = new URLSearchParams(window.location.search);
+  const payment = params.get("payment");
+  const orderID = params.get("token");
+
+  if (payment === "cancelled") {
+    messageBox.style.display = "block";
+    messageBox.textContent = "El pago fue cancelado. Tu solicitud no ha sido cobrada.";
+    return;
+  }
+
+  if (payment === "success" && orderID) {
+    messageBox.style.display = "block";
+    messageBox.textContent = "Estamos verificando tu pago...";
+
+    try {
+      const response = await fetch(`${WORKER_URL}/capture-order`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ orderID })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.paymentConfirmed) {
+        throw new Error(result.error || "No pudimos confirmar el pago.");
+      }
+
+      messageBox.textContent = result.emailPending
+        ? "¡Pago confirmado! Estamos preparando los correos de confirmación. Tu interpretación llegará dentro de las próximas 24 horas."
+        : "¡Pago confirmado! Hemos recibido tu sueño. Recibirás tu interpretación dentro de las próximas 24 horas.";
+
+      history.replaceState({}, document.title, window.location.pathname);
+
+    } catch (error) {
+      messageBox.textContent = error.message + " Puedes actualizar esta página para volver a verificarlo.";
+    }
+  }
+}
+
+checkPayment();
 </script>
 </body>
 </html>
