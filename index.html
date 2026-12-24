@@ -66,11 +66,69 @@ footer{text-align:center;padding:30px 20px;background:#34345e;color:#eee7f3;font
 #paymentSuccess .button {
   margin-top: 15px;
 }
+#paymentLoading {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 40px 25px;
+  text-align: center;
+}
+
+#paymentLoading h2 {
+  color: #79638e;
+  font-size: 26px;
+  margin-bottom: 18px;
+}
+
+#paymentLoading p {
+  line-height: 1.7;
+  color: #8b8293;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 25px;
+  border: 4px solid #e8dff2;
+  border-top-color: #9985b0;
+  border-radius: 50%;
+  animation: paymentSpin 1s linear infinite;
+}
+
+@keyframes paymentSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+</style>
+<script>
+  const paymentParams = new URLSearchParams(window.location.search);
+
+  if (
+    paymentParams.get("payment") === "success" &&
+    paymentParams.get("token")
+  ) {
+    document.documentElement.classList.add("payment-return");
+  }
+</script>
+
+<style>
+  .payment-return #mainContent {
+    display: none;
+  }
+
+  .payment-return #paymentLoading {
+    display: block;
+  }
+
+  .payment-return header nav {
+    display: none;
+  }
 </style>
 </head>
 <body>
 <header><div class="brand">DESCIFRA <span>tu sueño</span></div><nav><a href="#como-funciona">Cómo funciona</a><a href="#interpretacion">Tu interpretación</a></nav></header>
 <main>
+  <div id="mainContent">
 <section class="hero">
 <div class="moon">☾</div><div class="eyebrow">Un espacio para explorar tu mundo interior</div>
 <h1>Cada sueño guarda <em>una historia</em></h1>
@@ -122,7 +180,14 @@ placeholder="Ej.: paz, nostalgia, alivio, libertad..."
     <button class="button" type="submit">CONTINUAR</button>
     <div id="demoMessage" role="status"></div><p class="note">Después de confirmar tu pago, recibirás un correo de recepción. Tu interpretación llegará dentro de las próximas 24 horas.</p></div>
 </form></div><p class="disclaimer">Las interpretaciones son lecturas simbólicas y reflexivas para el autoconocimiento. No son diagnósticos psicológicos, consejos médicos ni predicciones del futuro. Comparte solo la información con la que te sientas cómoda/o.</p></div></section>
-<section id="paymentSuccess" style="display:none;" role="status">
+</div>
+  <section id="paymentLoading" style="display:none;" role="status">
+  <div class="loading-spinner"></div>
+  <h2>Estamos verificando tu pago...</h2>
+  <p>Por favor, espera unos segundos.</p>
+  <p>No cierres ni actualices esta página.</p>
+</section>
+    <section id="paymentSuccess" style="display:none;" role="status">
   <div class="success-icon">✓</div>
   <h2>¡Hemos recibido tu sueño!</h2>
   <p>Tu pago se ha realizado correctamente.</p>
@@ -214,8 +279,9 @@ async function checkPayment() {
   }
 
   if (payment === "success" && orderID) {
-    messageBox.style.display = "block";
-    messageBox.textContent = "Estamos verificando tu pago...";
+    document.getElementById("mainContent").style.display = "none";
+document.getElementById("paymentLoading").style.display = "block";
+window.scrollTo(0, 0);
 
     try {
       const response = await fetch(`${WORKER_URL}/capture-order`, {
@@ -231,23 +297,27 @@ async function checkPayment() {
       if (!response.ok || !result.paymentConfirmed) {
         throw new Error(result.error || "No pudimos confirmar el pago.");
       }
-   form.style.display = "none";
-messageBox.style.display = "none";
+   document.getElementById("paymentLoading").style.display = "none";
 const successSection = document.getElementById("paymentSuccess");
 const successText = document.getElementById("paymentSuccessText");
 successText.textContent = result.emailPending
   ? "Tu pago está confirmado. Los correos de confirmación están pendientes de envío."
   : "Recibirás tu interpretación personalizada por correo electrónico dentro de las próximas 24 horas.";
 successSection.style.display = "block";
-successSection.scrollIntoView({
-  behavior: "smooth",
-  block: "center"
-});
+window.scrollTo(0, 0);
       history.replaceState({}, document.title, window.location.pathname);
 
     } catch (error) {
-      messageBox.textContent = error.message + " Puedes actualizar esta página para volver a verificarlo.";
-    }
+  const loadingSection = document.getElementById("paymentLoading");
+
+  loadingSection.querySelector(".loading-spinner").style.display = "none";
+  loadingSection.querySelector("h2").textContent = "No pudimos verificar tu pago.";
+
+  const paragraphs = loadingSection.querySelectorAll("p");
+
+  paragraphs[0].textContent = error.message;
+  paragraphs[1].textContent = "Actualiza esta página para volver a verificar tu pago. No realices otro pago.";
+}
   }
 }
 
