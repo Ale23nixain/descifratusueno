@@ -27,6 +27,45 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:17px}label{display:block;fon
 footer{text-align:center;padding:30px 20px;background:#34345e;color:#eee7f3;font-size:12px}footer a{color:#e6d8f3}
 #demoMessage{display:none;margin-top:18px;padding:14px;border-radius:12px;background:#f0e9f5;color:var(--deep);font-size:14px}
 @media(max-width:650px){nav a{margin-left:12px;font-size:12px}.steps{grid-template-columns:1fr}form{grid-template-columns:1fr}.full{grid-column:auto}.hero{padding-top:50px}}
+#paymentSuccess {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 40px 25px;
+  background: #ffffff;
+  border: 1px solid #e8dff2;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(120, 90, 160, 0.08);
+}
+.success-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background: #e4f3e9;
+  color: #568b6a;
+  font-size: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#paymentSuccess h2 {
+  color: #79638e;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+#paymentSuccess p {
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+.success-signature {
+  color: #9985b0;
+  font-style: italic;
+  margin-top: 25px;
+}
+#paymentSuccess .button {
+  margin-top: 15px;
+}
 </style>
 </head>
 <body>
@@ -83,6 +122,21 @@ placeholder="Ej.: paz, nostalgia, alivio, libertad..."
     <button class="button" type="submit">CONTINUAR</button>
     <div id="demoMessage" role="status"></div><p class="note">Después de confirmar tu pago, recibirás un correo de recepción. Tu interpretación llegará dentro de las próximas 24 horas.</p></div>
 </form></div><p class="disclaimer">Las interpretaciones son lecturas simbólicas y reflexivas para el autoconocimiento. No son diagnósticos psicológicos, consejos médicos ni predicciones del futuro. Comparte solo la información con la que te sientas cómoda/o.</p></div></section>
+<section id="paymentSuccess" style="display:none;" role="status">
+  <div class="success-icon">✓</div>
+  <h2>¡Hemos recibido tu sueño!</h2>
+  <p>Tu pago se ha realizado correctamente.</p>
+  <p id="paymentSuccessText">
+    Recibirás tu interpretación personalizada por correo electrónico dentro de las próximas 24 horas.
+  </p>
+  <p>Gracias por confiar en Descifra tu Sueño.</p>
+  <p class="success-signature">
+    Cada sueño guarda una historia.
+  </p>
+  <button class="button" type="button" onclick="window.location.href='/'">
+    VOLVER AL INICIO
+  </button>
+</section>
 </main>
 <footer>☾ &nbsp; DESCIFRA TU SUEÑO &nbsp; ✧<br><br>Un espacio para explorar, recordar y reflexionar.<br><br>© 2026 Descifra tu Sueño</footer>
 <script>
@@ -177,11 +231,18 @@ async function checkPayment() {
       if (!response.ok || !result.paymentConfirmed) {
         throw new Error(result.error || "No pudimos confirmar el pago.");
       }
-
-      messageBox.textContent = result.emailPending
-        ? "¡Pago confirmado! Estamos preparando los correos de confirmación. Tu interpretación llegará dentro de las próximas 24 horas."
-        : "¡Pago confirmado! Hemos recibido tu sueño. Recibirás tu interpretación dentro de las próximas 24 horas.";
-
+   form.style.display = "none";
+messageBox.style.display = "none";
+const successSection = document.getElementById("paymentSuccess");
+const successText = document.getElementById("paymentSuccessText");
+successText.textContent = result.emailPending
+  ? "Tu pago está confirmado. Los correos de confirmación están pendientes de envío."
+  : "Recibirás tu interpretación personalizada por correo electrónico dentro de las próximas 24 horas.";
+successSection.style.display = "block";
+successSection.scrollIntoView({
+  behavior: "smooth",
+  block: "center"
+});
       history.replaceState({}, document.title, window.location.pathname);
 
     } catch (error) {
