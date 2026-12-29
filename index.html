@@ -104,10 +104,7 @@ footer{text-align:center;padding:30px 20px;background:#34345e;color:#eee7f3;font
 <script>
   const paymentParams = new URLSearchParams(window.location.search);
 
-  if (
-    paymentParams.get("payment") === "success" &&
-    paymentParams.get("token")
-  ) {
+  if (paymentParams.has("payment") || paymentParams.has("mp")) {
     document.documentElement.classList.add("payment-return");
   }
 </script>
@@ -124,6 +121,10 @@ footer{text-align:center;padding:30px 20px;background:#34345e;color:#eee7f3;font
   .payment-return header nav {
     display: none;
   }
+  #paymentLoading{background:#fff;border:1px solid #e8dff2;border-radius:24px;box-shadow:0 8px 30px rgba(120,90,160,.08)}
+  #paymentLoading,#paymentSuccess{width:calc(100% - 40px)}
+  .result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+  .result-actions[hidden],.result-actions [hidden]{display:none}
 </style>
 </head>
 <body>
@@ -179,8 +180,8 @@ placeholder="Ej.: paz, nostalgia, alivio, libertad..."
 <div class="full center">
     <div class="price">Interpretación individual<br>Elige tu método de pago</div>
     <div class="payment-options">
-      <div class="payment-option">PayPal<strong>US$0,10</strong><button class="button" type="submit" value="paypal">Pagar con PayPal</button><p class="note">Pago real de prueba</p></div>
-      <div class="payment-option" id="mpOption" hidden>Mercado Pago<strong>$3.067 CLP</strong><button class="button" type="submit" value="mercadopago">Pagar con Mercado Pago</button><p class="note">Solo tarjetas de prueba. Sin cobro real.</p></div>
+      <div class="payment-option">PayPal<strong>US$2,99</strong><button class="button" type="submit" value="paypal">Pagar con PayPal</button><p class="note">Pago en dólares estadounidenses</p></div>
+      <div class="payment-option" id="mpOption">Mercado Pago<strong>$3.067 CLP</strong><button class="button" type="submit" value="mercadopago">Pagar con Mercado Pago</button><p class="note">Pago en pesos chilenos</p></div>
     </div>
     <div id="demoMessage" role="status"></div><p class="note">Después de confirmar tu pago, recibirás un correo de recepción. Tu interpretación llegará dentro de las próximas 24 horas.</p></div>
 </form></div><p class="disclaimer">Las interpretaciones son lecturas simbólicas y reflexivas para el autoconocimiento. No son diagnósticos psicológicos, consejos médicos ni predicciones del futuro. Comparte solo la información con la que te sientas cómoda/o.</p></div></section>
@@ -190,6 +191,10 @@ placeholder="Ej.: paz, nostalgia, alivio, libertad..."
   <h2>Estamos verificando tu pago...</h2>
   <p>Por favor, espera unos segundos.</p>
   <p>No cierres ni actualices esta página.</p>
+  <div class="result-actions" id="resultActions" hidden>
+    <button class="button" id="retryStatus" type="button" onclick="location.reload()">CONSULTAR ESTADO</button>
+    <a class="button" href="/">VOLVER AL INICIO</a>
+  </div>
 </section>
     <section id="paymentSuccess" style="display:none;" role="status">
   <div class="success-icon">✓</div>
@@ -279,90 +284,79 @@ form.addEventListener("submit", async function(e) {
   }
 });
 
-async function checkPayment() {
-  const params = new URLSearchParams(window.location.search);
-  const payment = params.get("payment");
-  const orderID = params.get("token");
-
-  if (payment === "cancelled") {
-    messageBox.style.display = "block";
-    messageBox.textContent = "El pago fue cancelado. Tu solicitud no ha sido cobrada.";
-    return;
-  }
-
-  if (payment === "success" && orderID) {
-    document.getElementById("mainContent").style.display = "none";
-document.getElementById("paymentLoading").style.display = "block";
-window.scrollTo(0, 0);
-
-    try {
-      const response = await fetch(`${WORKER_URL}/capture-order`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ orderID })
-      });
-
-      const result = await response.json();
-
-      if (!response.ok || !result.paymentConfirmed) {
-        throw new Error(result.error || "No pudimos confirmar el pago.");
-      }
-   document.getElementById("paymentLoading").style.display = "none";
-const successSection = document.getElementById("paymentSuccess");
-const successText = document.getElementById("paymentSuccessText");
-successText.textContent = result.emailPending
-  ? "Tu pago está confirmado. Los correos de confirmación están pendientes de envío."
-  : "Recibirás tu interpretación personalizada por correo electrónico dentro de las próximas 24 horas.";
-successSection.style.display = "block";
-window.scrollTo(0, 0);
-      history.replaceState({}, document.title, window.location.pathname);
-
-    } catch (error) {
-  const loadingSection = document.getElementById("paymentLoading");
-
-  loadingSection.querySelector(".loading-spinner").style.display = "none";
-  loadingSection.querySelector("h2").textContent = "No pudimos verificar tu pago.";
-
-  const paragraphs = loadingSection.querySelectorAll("p");
-
-  paragraphs[0].textContent = error.message;
-  paragraphs[1].textContent = "Actualiza esta página para volver a verificar tu pago. No realices otro pago.";
-}
-  }
-}
-
-async function checkMPPayment() {
-  const loading = document.getElementById("paymentLoading");
+function showResult(title, detail, advice, retry = true) {
   document.getElementById("mainContent").style.display = "none";
+  const loading = document.getElementById("paymentLoading");
   loading.style.display = "block";
+  loading.querySelector(".loading-spinner").style.display = "none";
+  loading.querySelector("h2").textContent = title;
+  const paragraphs = loading.querySelectorAll("p");
+  paragraphs[0].textContent = detail;
+  paragraphs[1].textContent = advice;
+  document.getElementById("resultActions").hidden = false;
+  document.getElementById("retryStatus").hidden = !retry;
   window.scrollTo(0,0);
-  try {
-    const orderID = sessionStorage.getItem("mpOrderID");
-    if (!orderID) throw new Error("No encontramos la referencia de esta prueba.");
-    const response = await fetch(`${WORKER_URL}/mp/status`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({orderID})});
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "No pudimos consultar la orden.");
-    if (!result.paymentConfirmed) throw new Error("Pago no confirmado. Estado: " + (result.status || "desconocido"));
-    loading.style.display = "none";
-    const success = document.getElementById("paymentSuccess");
+}
+function showSuccess(result) {
+  document.getElementById("paymentLoading").style.display = "none";
+  const success = document.getElementById("paymentSuccess");
+  if (result.testMode === true) {
     success.querySelector("h2").textContent = "¡Pago de prueba confirmado!";
     success.querySelector("p").textContent = "No se ha realizado un cobro real.";
-    document.getElementById("paymentSuccessText").textContent = result.emailPending ? "La confirmación por correo aún está pendiente." : "El servidor registra los correos como enviados.";
-    success.style.display = "block";
-  } catch(error) {
-    loading.querySelector(".loading-spinner").style.display = "none";
-    loading.querySelector("h2").textContent = "Estado de tu pago de prueba";
-    const paragraphs = loading.querySelectorAll("p");
-    paragraphs[0].textContent = error.message;
-    paragraphs[1].textContent = "Actualiza esta página para consultar nuevamente. No realices otro pago mientras exista incertidumbre.";
+    document.getElementById("paymentSuccessText").textContent = "Esta operación corresponde al ambiente de pruebas.";
+  } else {
+    document.getElementById("paymentSuccessText").textContent = result.emailPending
+      ? "Tu pago está confirmado. La confirmación por correo está pendiente de envío."
+      : "Recibirás tu interpretación personalizada por correo electrónico dentro de las próximas 24 horas.";
+  }
+  success.style.display = "block";
+  window.scrollTo(0,0);
+}
+async function checkPayment() {
+  const params = new URLSearchParams(location.search);
+  const payment = params.get("payment");
+  if (payment === "cancelled") {
+    showResult("Pago cancelado", "No se ha confirmado el pago de tu solicitud.", "Puedes volver al inicio. Si ves un cargo, consulta con nosotros antes de volver a pagar.", false);
+    return;
+  }
+  if (payment !== "success" || !params.get("token")) {
+    showResult("No pudimos verificar tu pago", "No encontramos la referencia de tu operación.", "Si realizaste un pago, escribe a hola@descifratusueno.com antes de volver a pagar.", false);
+    return;
+  }
+  await verifyPayment("capture-order", params.get("token"));
+}
+async function verifyPayment(endpoint, orderID) {
+  document.getElementById("mainContent").style.display = "none";
+  document.getElementById("paymentLoading").style.display = "block";
+  window.scrollTo(0,0);
+  try {
+    const response = await fetch(`${WORKER_URL}/${endpoint}`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({orderID})});
+    const result = await response.json();
+    if (!response.ok) throw new Error("verification_failed");
+    if (result.paymentConfirmed === true) { showSuccess(result); return; }
+    const status = String(result.status || "").toLowerCase();
+    if (["failed", "rejected", "cancelled", "canceled", "expired"].includes(status)) {
+      showResult("Pago no realizado", "El pago no fue aprobado o la orden fue cancelada.", "Si ves un cargo, consulta con nosotros antes de volver a pagar.");
+    } else if (status === "action_required") {
+      showResult("Tu pago requiere una acción", "El pago aún no ha sido confirmado por la plataforma.", "Consulta nuevamente el estado. No realices otro pago mientras exista incertidumbre.");
+    } else {
+      showResult("Pago pendiente de confirmación", "Todavía no hemos recibido la confirmación de tu pago.", "Consulta nuevamente el estado. No realices otro pago mientras exista incertidumbre.");
+    }
+  } catch (error) {
+    showResult("No pudimos verificar tu pago", "No hemos podido consultar el estado de tu operación.", "Consulta nuevamente o escribe a hola@descifratusueno.com. No realices otro pago mientras exista incertidumbre.");
   }
 }
+async function checkMPPayment() {
+  let orderID;
+  try { orderID = sessionStorage.getItem("mpOrderID"); } catch (_) {}
+  if (!orderID) {
+    showResult("No pudimos verificar tu pago", "No encontramos la referencia de tu operación.", "Si realizaste un pago, escribe a hola@descifratusueno.com antes de volver a pagar.", false);
+    return;
+  }
+  await verifyPayment("mp/status", orderID);
+}
 const mpParams = new URLSearchParams(location.search);
-if (mpParams.get("prueba_mp") === "1") sessionStorage.setItem("mpTestEnabled", "1");
-if (sessionStorage.getItem("mpTestEnabled") === "1") document.getElementById("mpOption").hidden = false;
-if (mpParams.has("mp")) checkMPPayment(); else checkPayment();
+if (mpParams.has("mp")) checkMPPayment(); else if (mpParams.has("payment")) checkPayment();
 </script>
 </body>
 </html>
