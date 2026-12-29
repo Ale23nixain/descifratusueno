@@ -6,6 +6,13 @@
 <meta name="description" content="Explora el simbolismo y las emociones de tus sueños con una interpretación personalizada.">
 <title>Descifra tu Sueño — Cada sueño guarda una historia</title>
 <style>
+  .payment-logo {
+  display: block;
+  width: 150px;
+  height: 65px;
+  object-fit: contain;
+  margin: 0 auto 12px;
+}
 :root{--cream:#faf6f2;--lav:#e4d8f1;--pink:#f0dce8;--violet:#7862a6;--deep:#34345e;--ink:#403a50;--muted:#766f82;--gold:#d5bd96}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.6}
 header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,6vw,84px);border-bottom:1px solid #e9e0eb;background:#fbf8f5}
@@ -178,10 +185,10 @@ placeholder="Ej.: paz, nostalgia, alivio, libertad..."
     </label>
 </div>
 <div class="full center">
-    <div class="price">Interpretación individual<br>Elige tu método de pago</div>
+    <div class="price">Elige tu método de pago</div>
     <div class="payment-options">
-      <div class="payment-option">PayPal<strong>US$2,99</strong><button class="button" type="submit" value="paypal">Pagar con PayPal</button><p class="note">Pago en dólares estadounidenses</p></div>
-      <div class="payment-option" id="mpOption">Mercado Pago<strong>$3.067 CLP</strong><button class="button" type="submit" value="mercadopago">Pagar con Mercado Pago</button><p class="note">Pago en pesos chilenos</p></div>
+      <div class="payment-option"><img src="paypal.svg" class="payment-logo" alt="PayPal"><strong>US$2,99</strong><button class="button" type="submit" value="paypal">Pagar con PayPal</button><p class="note">Pago en dólares estadounidenses</p></div>
+      <div class="payment-option" id="mpOption"><img src="mercadopago.svg" class="payment-logo" alt="Mercado Pago"><strong>$3.067 CLP</strong><button class="button" type="submit" value="mercadopago">Pagar con Mercado Pago</button><p class="note">Pago en pesos chilenos</p></div>
     </div>
     <div id="demoMessage" role="status"></div><p class="note">Después de confirmar tu pago, recibirás un correo de recepción. Tu interpretación llegará dentro de las próximas 24 horas.</p></div>
 </form></div><p class="disclaimer">Las interpretaciones son lecturas simbólicas y reflexivas para el autoconocimiento. No son diagnósticos psicológicos, consejos médicos ni predicciones del futuro. Comparte solo la información con la que te sientas cómoda/o.</p></div></section>
