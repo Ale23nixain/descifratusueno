@@ -99,6 +99,7 @@ footer{text-align:center;padding:30px 20px;background:#34345e;color:#eee7f3;font
     transform: rotate(360deg);
   }
 }
+ .payment-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}.payment-option{border:1px solid #ded5e5;border-radius:16px;padding:16px;background:#faf6f2}.payment-option strong{display:block;font:26px Georgia,serif;color:var(--violet);margin:8px 0}.payment-option .button{width:100%;padding:12px}.button:disabled{opacity:.6;cursor:wait}@media(max-width:650px){.payment-options{grid-template-columns:1fr}}
 </style>
 <script>
   const paymentParams = new URLSearchParams(window.location.search);
@@ -176,8 +177,11 @@ placeholder="Ej.: paz, nostalgia, alivio, libertad..."
     </label>
 </div>
 <div class="full center">
-    <div class="price">Interpretación individual <strong>US$0,10</strong></div>
-    <button class="button" type="submit">CONTINUAR</button>
+    <div class="price">Interpretación individual<br>Elige tu método de pago</div>
+    <div class="payment-options">
+      <div class="payment-option">PayPal<strong>US$0,10</strong><button class="button" type="submit" value="paypal">Pagar con PayPal</button><p class="note">Pago real de prueba</p></div>
+      <div class="payment-option" id="mpOption" hidden>Mercado Pago<strong>$3.067 CLP</strong><button class="button" type="submit" value="mercadopago">Pagar con Mercado Pago</button><p class="note">Solo tarjetas de prueba. Sin cobro real.</p></div>
+    </div>
     <div id="demoMessage" role="status"></div><p class="note">Después de confirmar tu pago, recibirás un correo de recepción. Tu interpretación llegará dentro de las próximas 24 horas.</p></div>
 </form></div><p class="disclaimer">Las interpretaciones son lecturas simbólicas y reflexivas para el autoconocimiento. No son diagnósticos psicológicos, consejos médicos ni predicciones del futuro. Comparte solo la información con la que te sientas cómoda/o.</p></div></section>
 </div>
@@ -226,7 +230,11 @@ const messageBox = document.getElementById("demoMessage");
 form.addEventListener("submit", async function(e) {
   e.preventDefault();
 
-  const button = form.querySelector('button[type="submit"]');
+  const button = e.submitter || form.querySelector('button[type="submit"]');
+  const isMP = button.value === "mercadopago";
+  const buttons = [...form.querySelectorAll('button[type="submit"]')];
+  const originalText = button.textContent;
+  buttons.forEach(b => b.disabled = true);
   button.disabled = true;
   button.textContent = "PROCESANDO...";
 
@@ -239,7 +247,7 @@ form.addEventListener("submit", async function(e) {
 
     data.privacyAccepted = document.getElementById("privacyAccepted").checked;
 
-    const response = await fetch(`${WORKER_URL}/create-order`, {
+    const response = await fetch(`${WORKER_URL}/${isMP ? "create-mp-order" : "create-order"}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -257,13 +265,17 @@ form.addEventListener("submit", async function(e) {
       throw new Error("No se recibió el enlace de pago.");
     }
 
-    messageBox.textContent = "Redirigiendo a PayPal...";
+    if (isMP) {
+      if (!result.orderID) throw new Error("No se recibió el identificador de la orden.");
+      sessionStorage.setItem("mpOrderID", result.orderID);
+    }
+    messageBox.textContent = isMP ? "Redirigiendo a Mercado Pago..." : "Redirigiendo a PayPal...";
     window.location.href = result.approvalUrl;
 
   } catch (error) {
     messageBox.textContent = error.message;
-    button.disabled = false;
-    button.textContent = "CONTINUAR";
+    buttons.forEach(b => b.disabled = false);
+    button.textContent = originalText;
   }
 });
 
@@ -321,7 +333,36 @@ window.scrollTo(0, 0);
   }
 }
 
-checkPayment();
+async function checkMPPayment() {
+  const loading = document.getElementById("paymentLoading");
+  document.getElementById("mainContent").style.display = "none";
+  loading.style.display = "block";
+  window.scrollTo(0,0);
+  try {
+    const orderID = sessionStorage.getItem("mpOrderID");
+    if (!orderID) throw new Error("No encontramos la referencia de esta prueba.");
+    const response = await fetch(`${WORKER_URL}/mp/status`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({orderID})});
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "No pudimos consultar la orden.");
+    if (!result.paymentConfirmed) throw new Error("Pago no confirmado. Estado: " + (result.status || "desconocido"));
+    loading.style.display = "none";
+    const success = document.getElementById("paymentSuccess");
+    success.querySelector("h2").textContent = "¡Pago de prueba confirmado!";
+    success.querySelector("p").textContent = "No se ha realizado un cobro real.";
+    document.getElementById("paymentSuccessText").textContent = result.emailPending ? "La confirmación por correo aún está pendiente." : "El servidor registra los correos como enviados.";
+    success.style.display = "block";
+  } catch(error) {
+    loading.querySelector(".loading-spinner").style.display = "none";
+    loading.querySelector("h2").textContent = "Estado de tu pago de prueba";
+    const paragraphs = loading.querySelectorAll("p");
+    paragraphs[0].textContent = error.message;
+    paragraphs[1].textContent = "Actualiza esta página para consultar nuevamente. No realices otro pago mientras exista incertidumbre.";
+  }
+}
+const mpParams = new URLSearchParams(location.search);
+if (mpParams.get("prueba_mp") === "1") sessionStorage.setItem("mpTestEnabled", "1");
+if (sessionStorage.getItem("mpTestEnabled") === "1") document.getElementById("mpOption").hidden = false;
+if (mpParams.has("mp")) checkMPPayment(); else checkPayment();
 </script>
 </body>
 </html>
