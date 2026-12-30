@@ -149,10 +149,26 @@ footer{text-align:center;padding:30px 20px;background:#34345e;color:#eee7f3;font
 <div class="steps"><article class="step"><b>01</b><h3>Cuéntanos</h3><p>Describe tu sueño con todos los detalles que recuerdes y cómo te hizo sentir.</p></article><article class="step"><b>02</b><h3>Lo exploramos</h3><p>Una lectura simbólica y emocional considera los elementos y el contexto que compartas.</p></article><article class="step"><b>03</b><h3>Recíbelo</h3><p>Tu interpretación llegará a tu correo en un informe personal.</p></article></div></div></section>
 <section class="form-section" id="interpretacion"><div class="wrap"><h2 class="section-title">Tu sueño merece ser escuchado</h2><p class="intro">Completa tus datos para preparar tu lectura personalizada.</p>
 <div class="form-card"><form id="dreamForm">
-<div><label for="name">¿Cómo te llamas?</label><input id="name" name="name" placeholder="Tu nombre" required maxlength="60"></div>
-<div><label for="email">Tu correo electrónico</label><input id="email" name="email" type="email" placeholder="tu@correo.com" required></div>
-<div><label for="birth">Fecha de nacimiento <span style="font-weight:400;color:#8b8293">(opcional)</span></label><input id="birth" name="birth" type="date"></div>
 <div>
+<label for="name">¿Cómo te llamas?</label>
+<input id="name" name="name" placeholder="Tu nombre" required maxlength="60">
+</div>
+
+<div>
+<label for="birth">Fecha de nacimiento <span style="font-weight:400;color:#8b8293">(opcional)</span></label>
+<input id="birth" name="birth" type="date">
+</div>
+
+<div>
+<label for="email">Tu correo electrónico</label>
+<input id="email" name="email" type="email" placeholder="tu@correo.com" required>
+</div>
+
+<div>
+<label for="confirmEmail">Confirma tu correo electrónico</label>
+<input id="confirmEmail" name="confirmEmail" type="email" placeholder="Repite tu correo electrónico" required>
+</div>
+<div class="full">
 <label for="emotion">¿Qué emoción predominó?</label>
 <select id="emotion" name="emotion">
 <option value="">Selecciona (opcional)</option>
@@ -241,6 +257,18 @@ const messageBox = document.getElementById("demoMessage");
 
 form.addEventListener("submit", async function(e) {
   e.preventDefault();
+ const email = document.getElementById("email").value.trim();
+const confirmEmail = document.getElementById("confirmEmail").value.trim();
+
+if (email !== confirmEmail) {
+    messageBox.style.display = "block";
+    messageBox.style.color = "#c0392b";
+    messageBox.textContent = "Los correos electrónicos no coinciden. Por favor, revísalos.";
+    document.getElementById("confirmEmail").focus();
+    return;
+}
+
+messageBox.style.color = "";
 
   const button = e.submitter || form.querySelector('button[type="submit"]');
   const isMP = button.value === "mercadopago";
