@@ -1,1 +1,1285 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
+<title>Dale vida a tu sueño | Descifra tu Sueño</title>
+
+<meta name="description" content="Transformamos tu sueño en un cortometraje personalizado de 30 segundos. Escoge tu estilo visual y vuelve a experimentar la magia de tus sueños.">
+
+<meta name="robots" content="noindex, follow">
+
+<link rel="canonical" href="https://descifratusueno.com/cortometraje.html">
+<link rel="icon" type="image/png" href="favicon.png">
+
+<style>
+
+:root {
+    --cream: #faf6f2;
+    --lav: #e4d8f1;
+    --pink: #f0dce8;
+    --violet: #7862a6;
+    --deep: #34345e;
+    --ink: #403a50;
+    --muted: #766f82;
+    --gold: #d5bd96;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Inter, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px clamp(20px, 6vw, 84px);
+    border-bottom: 1px solid #e9e0eb;
+    background: #fbf8f5;
+}
+
+.brand {
+    font-family: Georgia, serif;
+    letter-spacing: .13em;
+    color: var(--deep);
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.brand span {
+    display: block;
+    font-style: italic;
+    letter-spacing: 0;
+    color: var(--violet);
+    font-size: 18px;
+}
+
+nav a {
+    color: var(--deep);
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 66px 20px 76px;
+    background:
+        radial-gradient(ellipse at 50% 10%, #e7d9f3 0, transparent 48%),
+        linear-gradient(145deg, #fbf7f3, #f0e5f2 58%, #e5dff1);
+}
+
+.moon img {
+    width: 56px;
+    height: auto;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .22em;
+    font-size: 11px;
+    color: #8b79a7;
+    margin: 20px 0 10px;
+}
+
+h1 {
+    font: clamp(38px, 6vw, 66px)/1.08 Georgia, serif;
+    font-weight: 400;
+    color: var(--deep);
+    margin: 0;
+}
+
+h1 em {
+    display: block;
+    color: var(--violet);
+    font-size: .72em;
+    margin-top: 9px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 22px auto;
+    color: #655d72;
+    font-size: 17px;
+}
+
+.button {
+    display: inline-block;
+    border: 0;
+    border-radius: 999px;
+    padding: 14px 27px;
+    background: var(--violet);
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.button:hover {
+    background: var(--deep);
+}
+
+.button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 14px;
+}
+
+section {
+    padding: 65px 20px;
+}
+
+.wrap {
+    max-width: 980px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    font: 36px Georgia, serif;
+    color: var(--deep);
+    font-weight: 400;
+    margin: 0 0 12px;
+}
+
+.intro {
+    text-align: center;
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto 35px;
+}
+
+/* CARACTERÍSTICAS */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.feature {
+    background: #fffdfb;
+    border: 1px solid #eee5ef;
+    border-radius: 18px;
+    padding: 24px 12px;
+    text-align: center;
+}
+
+.feature strong {
+    display: block;
+    font: 28px Georgia, serif;
+    color: var(--violet);
+    margin-bottom: 7px;
+}
+
+.feature span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* FORMULARIO */
+
+.form-section {
+    background: linear-gradient(145deg, #eee6f4, #f8edf1);
+}
+
+.form-card {
+    max-width: 900px;
+    margin: auto;
+    background: #fffdfb;
+    padding: clamp(20px, 5vw, 42px);
+    border-radius: 24px;
+    box-shadow: 0 16px 45px #55436a12;
+    border: 1px solid #eee5ef;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.full {
+    grid-column: 1/-1;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    color: var(--deep);
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    border: 1px solid #ded5e5;
+    border-radius: 11px;
+    padding: 13px 14px;
+    font: 15px Arial, sans-serif;
+    background: #fff;
+    color: var(--ink);
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid #c9b6df;
+    border-color: transparent;
+}
+
+.form-heading {
+    font: 26px Georgia, serif;
+    color: var(--violet);
+    margin: 15px 0 5px;
+}
+
+.optional {
+    font-weight: 400;
+    color: var(--muted);
+}
+
+/* TARJETAS DE ESTILOS */
+
+.style-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 15px;
+}
+
+.style-option {
+    position: relative;
+    cursor: pointer;
+    margin: 0;
+}
+
+.style-option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.style-card {
+    overflow: hidden;
+    border: 2px solid #e9e0eb;
+    border-radius: 16px;
+    background: #fff;
+    transition: .25s;
+    height: 100%;
+}
+
+.style-card img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+}
+
+.style-info {
+    padding: 16px;
+}
+
+.style-info strong {
+    display: block;
+    font: 21px Georgia, serif;
+    color: var(--deep);
+    margin-bottom: 6px;
+}
+
+.style-info p {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    margin: 0;
+}
+
+.style-option:hover .style-card {
+    border-color: #b7a2d4;
+    transform: translateY(-2px);
+}
+
+.style-option input:checked + .style-card {
+    border-color: var(--violet);
+    background: #f3edf8;
+    box-shadow: 0 0 0 3px #7862a622;
+}
+
+.style-option input:focus-visible + .style-card {
+    outline: 3px solid var(--violet);
+    outline-offset: 3px;
+}
+
+/* OPCIONES DEL SUEÑO */
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid #ded5e5;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.radio-option input {
+    width: auto;
+    accent-color: var(--violet);
+}
+
+.info-box {
+    background: #f2ebf7;
+    border-radius: 12px;
+    padding: 16px;
+    color: var(--muted);
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* PAGOS */
+
+.payment-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.payment-option {
+    border: 1px solid #ded5e5;
+    border-radius: 16px;
+    padding: 20px;
+    background: var(--cream);
+    text-align: center;
+}
+
+.payment-logo {
+    display: block;
+    width: 120px;
+    height: 52px;
+    object-fit: contain;
+    margin: 0 auto 12px;
+}
+
+.payment-option strong {
+    display: block;
+    font: 28px Georgia, serif;
+    color: var(--violet);
+    margin: 10px 0 15px;
+}
+
+.payment-option .button {
+    width: 100%;
+}
+
+.check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.check input {
+    width: auto;
+    margin-top: 4px;
+    accent-color: var(--violet);
+}
+
+.check a {
+    color: var(--violet);
+}
+
+.center {
+    text-align: center;
+}
+
+.disclaimer {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    max-width: 680px;
+    margin: 24px auto 0;
+}
+
+/* VELVET STUDIO */
+
+.production {
+    text-align: center;
+    padding: 42px 20px;
+    background: var(--cream);
+}
+
+.production-title {
+    text-transform: uppercase;
+    letter-spacing: .22em;
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.velvet-logo {
+    display: block;
+    width: 140px;
+    height: auto;
+    margin: 0 auto 18px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.social-links a {
+    color: var(--violet);
+    display: inline-flex;
+    align-items: center;
+    transition: .2s;
+}
+
+.social-links a:hover {
+    color: var(--deep);
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 25px;
+    background: var(--deep);
+    color: #eee7f3;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+footer a {
+    color: #e6d8f3;
+}
+
+.footer-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.footer-left {
+    text-align: left;
+}
+
+.footer-center {
+    text-align: center;
+}
+
+.footer-right {
+    text-align: right;
+}
+
+.footer-title {
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    nav a {
+        margin-left: 12px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding-top: 50px;
+    }
+
+    .features {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    form,
+    .style-grid,
+    .payment-options {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .footer-left,
+    .footer-center,
+    .footer-right {
+        text-align: center;
+    }
+
+    .footer-center {
+        order: -1;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="brand" href="/">
+        DESCIFRA
+        <span>tu sueño</span>
+    </a>
+
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="#personalizar">Tu cortometraje</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero">
+
+    <div class="moon">
+        <img src="Luna.png" alt="Descifra tu Sueño">
+    </div>
+
+    <div class="eyebrow">
+        Una experiencia audiovisual personalizada
+    </div>
+
+    <h1>
+        Dale vida
+        <em>a tu sueño</em>
+    </h1>
+
+    <p>
+        Hay sueños que merecen volver a ser vistos.
+    </p>
+
+    <p>
+        Transformamos tu relato en un pequeño cortometraje
+        inspirado en sus escenarios, personajes y emociones.
+        Una experiencia única que podrás conservar como recuerdo
+        o compartir en tus redes sociales.
+    </p>
+
+    <a class="button" href="#personalizar">
+        QUIERO REVIVIR MI SUEÑO ✧
+    </a>
+
+    <div class="note">
+        $9.990 CLP / US$9,99
+    </div>
+
+</section>
+
+<section>
+
+    <div class="wrap">
+
+        <h2 class="section-title">
+            Una pequeña película de tu mundo interior
+        </h2>
+
+        <p class="intro">
+            Una creación audiovisual inspirada en aquello
+            que alguna vez imaginaste mientras dormías.
+        </p>
+
+        <div class="features">
+
+            <div class="feature">
+                <strong>30 s</strong>
+                <span>Duración del cortometraje</span>
+            </div>
+
+            <div class="feature">
+                <strong>9:16</strong>
+                <span>Formato vertical</span>
+            </div>
+
+            <div class="feature">
+                <strong>Full HD</strong>
+                <span>1080 × 1920 px · MP4</span>
+            </div>
+
+            <div class="feature">
+                <strong>5 días</strong>
+                <span>Máximo de días hábiles</span>
+            </div>
+
+        </div>
+
+        <p class="disclaimer">
+            Incluye ambientación musical instrumental y entrega
+            privada por correo electrónico. Para uso personal
+            y redes sociales personales.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="form-section" id="personalizar">
+
+<div class="wrap">
+
+    <h2 class="section-title">
+        Imagina. Recuerda. Revive.
+    </h2>
+
+    <p class="intro">
+        Personaliza la manera en que tu sueño cobrará vida.
+    </p>
+
+    <div class="form-card">
+
+    <form id="filmForm">
+
+        <div class="full">
+            <h3 class="form-heading">
+                01. Escoge tu estilo visual
+            </h3>
+
+            <p class="note">
+                Selecciona la estética que más te inspire.
+                Las imágenes son referencias visuales.
+            </p>
+
+            <div class="style-grid">
+
+                <label class="style-option">
+
+                    <input type="radio"
+                           name="visualStyle"
+                           value="cinematografico"
+                           required>
+
+                    <div class="style-card">
+
+                        <img src="estilo-cinematografico.jpg"
+                             alt="Ejemplos de estilo cinematográfico"
+                             loading="lazy">
+
+                        <div class="style-info">
+                            <strong>Cinematográfico</strong>
+                            <p>
+                                Realismo visual, iluminación cinematográfica
+                                y atmósferas envolventes.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </label>
+
+                <label class="style-option">
+
+                    <input type="radio"
+                           name="visualStyle"
+                           value="ilustrativo"
+                           required>
+
+                    <div class="style-card">
+
+                        <img src="estilo-ilustrativo.jpg"
+                             alt="Ejemplos de estilo ilustrativo"
+                             loading="lazy">
+
+                        <div class="style-info">
+                            <strong>Ilustrativo</strong>
+                            <p>
+                                Una representación pictórica,
+                                artística y llena de sensibilidad.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </label>
+
+                <label class="style-option">
+
+                    <input type="radio"
+                           name="visualStyle"
+                           value="animacion3d"
+                           required>
+
+                    <div class="style-card">
+
+                        <img src="estilo-animacion3d.jpg"
+                             alt="Ejemplos de animación 3D"
+                             loading="lazy">
+
+                        <div class="style-info">
+                            <strong>Animación 3D</strong>
+                            <p>
+                                Personajes expresivos y escenarios
+                                tridimensionales de fantasía.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </label>
+
+                <label class="style-option">
+
+                    <input type="radio"
+                           name="visualStyle"
+                           value="animacion2d"
+                           required>
+
+                    <div class="style-card">
+
+                        <img src="estilo-animacion2d.jpg"
+                             alt="Ejemplos de animación 2D"
+                             loading="lazy">
+
+                        <div class="style-info">
+                            <strong>Animación 2D</strong>
+                            <p>
+                                Animación de inspiración japonesa,
+                                fondos pictóricos y atmósferas nostálgicas.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </label>
+
+            </div>
+        </div>
+
+        <div class="full">
+
+            <h3 class="form-heading">
+                02. Cuéntanos qué sueño quieres revivir
+            </h3>
+
+            <label class="radio-option">
+                <input type="radio"
+                       name="dreamType"
+                       value="anterior"
+                       required>
+                Un sueño que ya interpretaron
+            </label>
+
+            <label class="radio-option">
+                <input type="radio"
+                       name="dreamType"
+                       value="nuevo"
+                       required>
+                Un sueño nuevo
+            </label>
+
+            <div id="previousDream" hidden>
+
+                <div class="info-box">
+                    Para proteger tu privacidad, no conservamos
+                    los relatos de interpretaciones ya entregadas.
+                    Por favor, vuelve a compartir tu sueño y añade
+                    los detalles que quieras incorporar.
+                </div>
+
+                <label for="previousRequest">
+                    Número de solicitud anterior
+                    <span class="optional">(opcional)</span>
+                </label>
+
+                <input id="previousRequest"
+                       name="previousRequest"
+                       placeholder="Número de solicitud"
+                       maxlength="100">
+
+            </div>
+
+        </div>
+
+        <div class="full" id="dreamBox" hidden>
+
+            <label for="dream" id="dreamLabel">
+                Cuéntanos tu sueño
+            </label>
+
+            <textarea id="dream"
+                      name="dream"
+                      minlength="20"
+                      maxlength="10000"
+                      placeholder="Describe los lugares, personajes, acontecimientos y emociones que recuerdes..."></textarea>
+
+        </div>
+
+        <div class="full">
+
+            <h3 class="form-heading">
+                03. Personaliza tu experiencia
+            </h3>
+
+        </div>
+
+        <div class="full">
+
+            <label for="character">
+                ¿Cómo imaginas al protagonista?
+                <span class="optional">(opcional)</span>
+            </label>
+
+            <textarea id="character"
+                      name="character"
+                      maxlength="2000"
+                      placeholder="Edad aproximada, cabello, ojos, vestimenta, características físicas o detalles de los personajes..."></textarea>
+
+        </div>
+
+        <div class="full">
+
+            <label for="atmosphere">
+                Colores y atmósfera
+                <span class="optional">(opcional)</span>
+            </label>
+
+            <textarea id="atmosphere"
+                      name="atmosphere"
+                      maxlength="1500"
+                      placeholder="Un atardecer rosado, un bosque misterioso, una ciudad iluminada, una sensación de calma..."></textarea>
+
+        </div>
+
+        <div class="full">
+
+            <label for="scenes">
+                ¿Qué momentos te gustaría destacar?
+                <span class="optional">(opcional)</span>
+            </label>
+
+            <textarea id="scenes"
+                      name="scenes"
+                      maxlength="2000"
+                      placeholder="Cuéntanos qué escenas o detalles son especialmente importantes para ti..."></textarea>
+
+        </div>
+
+        <div class="full">
+
+            <label for="perspective">
+                ¿Desde qué perspectiva quieres revivir tu sueño?
+            </label>
+
+            <select id="perspective" name="perspective" required>
+
+                <option value="">Selecciona una opción</option>
+
+                <option value="primera-persona">
+                    Primera persona — desde mis propios ojos
+                </option>
+
+                <option value="tercera-persona">
+                    Tercera persona — observando al protagonista
+                </option>
+
+                <option value="libertad-creativa">
+                    Libertad creativa
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="full">
+
+            <h3 class="form-heading">
+                04. Tus datos
+            </h3>
+
+        </div>
+
+        <div class="full">
+
+            <label for="name">
+                ¿Cómo te llamas?
+            </label>
+
+            <input id="name"
+                   name="name"
+                   placeholder="Tu nombre"
+                   maxlength="60"
+                   required>
+
+        </div>
+
+        <div>
+
+            <label for="email">
+                Tu correo electrónico
+            </label>
+
+            <input id="email"
+                   name="email"
+                   type="email"
+                   placeholder="tu@correo.com"
+                   required>
+
+        </div>
+
+        <div>
+
+            <label for="confirmEmail">
+                Confirma tu correo electrónico
+            </label>
+
+            <input id="confirmEmail"
+                   name="confirmEmail"
+                   type="email"
+                   placeholder="Repite tu correo electrónico"
+                   required>
+
+        </div>
+
+        <div class="full">
+
+            <h3 class="form-heading">
+                05. Antes de continuar
+            </h3>
+
+            <div class="info-box">
+
+                El cortometraje es una recreación artística
+                asistida por inteligencia artificial e inspirada
+                en tu relato. No constituye una reproducción
+                exacta de lo que soñaste.
+
+                <br><br>
+
+                El servicio no incluye modificaciones posteriores
+                por preferencias subjetivas, sin perjuicio de
+                tus derechos como consumidor.
+
+                <br><br>
+
+                Tu cortometraje será entregado de forma privada
+                y no será publicado por nosotros sin tu
+                autorización expresa.
+
+            </div>
+
+            <label class="check">
+
+                <input type="checkbox"
+                       id="privacyAccepted"
+                       name="privacyAccepted"
+                       required>
+
+                <span>
+                    Declaro tener 18 años o más, he leído y acepto
+                    la <a href="privacidad.html"
+                          target="_blank"
+                          rel="noopener noreferrer">
+                        Política de privacidad y términos del servicio
+                    </a>
+                    y autorizo el tratamiento de mi relato para
+                    la creación del cortometraje.
+                </span>
+
+            </label>
+
+        </div>
+
+        <div class="full center">
+
+            <h3 class="form-heading">
+                Elige tu método de pago
+            </h3>
+
+            <div class="payment-options">
+
+                <div class="payment-option">
+
+                    <img src="paypal.svg"
+                         class="payment-logo"
+                         alt="PayPal">
+
+                    <strong>US$9,99</strong>
+
+                    <button class="button"
+                            type="submit"
+                            value="paypal"
+                            disabled>
+                        Pagar con PayPal
+                    </button>
+
+                    <p class="note">
+                        Pago en dólares estadounidenses
+                    </p>
+
+                </div>
+
+                <div class="payment-option">
+
+                    <img src="mercadopago.svg"
+                         class="payment-logo"
+                         alt="Mercado Pago">
+
+                    <strong>$9.990</strong>
+
+                    <button class="button"
+                            type="submit"
+                            value="mercadopago"
+                            disabled>
+                        Pagar con Mercado Pago
+                    </button>
+
+                    <p class="note">
+                        Pago en pesos chilenos
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="note">
+                Próximamente disponible.
+            </p>
+
+        </div>
+
+    </form>
+
+    </div>
+
+    <p class="disclaimer">
+        Comparte únicamente la información con la que te sientas
+        cómoda/o. La producción audiovisual estará sujeta a
+        las posibilidades técnicas y creativas del formato.
+    </p>
+
+</div>
+
+</section>
+
+<!-- CRÉDITO DE PRODUCCIÓN -->
+
+<section class="production">
+
+    <div class="production-title">
+        Producción audiovisual
+    </div>
+
+    <img src="velvet-studio.png"
+         class="velvet-logo"
+         alt="Velvet Studio"
+         loading="lazy">
+
+    <div class="social-links">
+
+        <a href="https://www.tiktok.com/@vs.velvetstudio"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Velvet Studio en TikTok">
+
+            <svg width="22"
+                 height="22"
+                 viewBox="0 0 24 24"
+                 fill="currentColor"
+                 aria-hidden="true">
+
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.25v13.67a2.9 2.9 0 1 1-2-2.76V9.4a6.35 6.35 0 1 0 5.25 6.27V8.74a8.16 8.16 0 0 0 4.85 1.53V6.82a4.84 4.84 0 0 1-1.08-.13z"/>
+
+            </svg>
+
+        </a>
+
+        <a href="https://www.youtube.com/@vs.velvetstudio"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Velvet Studio en YouTube">
+
+            <svg width="25"
+                 height="25"
+                 viewBox="0 0 24 24"
+                 fill="currentColor"
+                 aria-hidden="true">
+
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/>
+
+            </svg>
+
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div class="footer-left">
+
+            <div class="footer-title">
+                Información y contacto
+            </div>
+
+            <a href="privacidad.html"
+               target="_blank"
+               rel="noopener noreferrer">
+                Política de privacidad y términos del servicio
+            </a>
+
+            <br><br>
+
+            Atención al cliente<br>
+
+            <a href="mailto:consultas@descifratusueno.com">
+                consultas@descifratusueno.com
+            </a>
+
+        </div>
+
+        <div class="footer-center">
+
+            <div class="footer-title">
+                ☾ &nbsp; DESCIFRA TU SUEÑO &nbsp; ✧
+            </div>
+
+            Un espacio para explorar, recordar y reflexionar.
+
+            <br><br>
+
+            © 2027 Descifra tu Sueño
+
+        </div>
+
+        <div class="footer-right">
+
+            <div class="footer-title">
+                Síguenos en redes sociales
+            </div>
+
+            <a href="https://www.tiktok.com/@descifrasueno"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                @descifrasueno
+
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+
+const dreamTypes = document.querySelectorAll(
+    'input[name="dreamType"]'
+);
+
+const previousDream = document.getElementById("previousDream");
+const previousRequest = document.getElementById("previousRequest");
+const dreamBox = document.getElementById("dreamBox");
+const dream = document.getElementById("dream");
+const dreamLabel = document.getElementById("dreamLabel");
+
+dreamTypes.forEach(function(option) {
+
+    option.addEventListener("change", function() {
+
+        const isPrevious = this.value === "anterior";
+
+        previousDream.hidden = !isPrevious;
+        previousRequest.disabled = !isPrevious;
+
+        if (!isPrevious) {
+            previousRequest.value = "";
+        }
+
+        dreamBox.hidden = false;
+        dream.required = true;
+
+        dreamLabel.textContent = isPrevious
+            ? "Vuelve a compartir tu sueño y añade nuevos detalles"
+            : "Cuéntanos tu nuevo sueño";
+
+    });
+
+});
+
+const email = document.getElementById("email");
+const confirmEmail = document.getElementById("confirmEmail");
+
+function validateEmails() {
+
+    const matches =
+        email.value.trim() === confirmEmail.value.trim();
+
+    confirmEmail.setCustomValidity(
+        matches ? "" : "Los correos electrónicos no coinciden."
+    );
+
+}
+
+email.addEventListener("input", validateEmails);
+confirmEmail.addEventListener("input", validateEmails);
+
+document.getElementById("filmForm").addEventListener(
+    "submit",
+    function(event) {
+        event.preventDefault();
+    }
+);
+
+</script>
+
+</body>
+</html>
